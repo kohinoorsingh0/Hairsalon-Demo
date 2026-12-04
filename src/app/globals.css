@@ -7,7 +7,7 @@
   --color-ink: #1f1b16;
   --color-muted: #5c5346;
   --color-gold: #c69c4d;
-  --color-gold-deep: #9c7429;
+  --color-gold-deep: #7f5d1e;
   --color-gold-light: #e6d3a7;
   --color-gold-pale: #f6eedb;
 
@@ -55,6 +55,17 @@
   }
 }
 
+@keyframes whatsappPulse {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 156, 77, 0.45);
+  }
+  30% {
+    box-shadow: 0 0 0 10px rgba(198, 156, 77, 0);
+  }
+}
+
 html,
 body {
   max-width: 100%;
@@ -92,6 +103,10 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 3s ease-out infinite;
 }
 
 /* Interactive buttons: >=44px tap target, hover lift -2px, press scale 0.97, 200ms */
@@ -141,7 +156,8 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
   .reveal-section,
   .animate-fade-up,
   .animate-shimmer,
-  .animate-float {
+  .animate-float,
+  .animate-whatsapp-pulse {
     animation: none !important;
     transition: none !important;
   }

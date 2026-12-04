@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { SALON_CONFIG } from "@/config";
 import "./globals.css";
 
@@ -47,8 +50,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-ivory font-sans text-base text-ink antialiased">
-        {children}
+      <body className="flex min-h-screen flex-col bg-ivory font-sans text-base text-ink antialiased">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <MobileStickyBar />
       </body>
     </html>
   );
