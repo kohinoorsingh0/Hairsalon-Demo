@@ -223,3 +223,26 @@ export function BrushIcon({ className = "h-6 w-6", ...props }: SVGProps<SVGSVGEl
     </svg>
   );
 }
+
+export function MoveHorizontalIcon({
+  className = "h-5 w-5",
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <polyline points="18 8 22 12 18 16" />
+      <polyline points="6 8 2 12 6 16" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+    </svg>
+  );
+}

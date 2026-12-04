@@ -24,7 +24,46 @@ export interface LookPickerOption {
   whatsappHref: string;
 }
 
-export const SITE_DATA = {
+export interface GalleryTile {
+  id: string;
+  label: string;
+  category: string;
+  imageSrc?: string;
+  whatsappHref: string;
+}
+
+export interface BeforeAfterComparison {
+  beforeLabel: string;
+  afterLabel: string;
+  beforeCaption: string;
+  afterCaption: string;
+  beforeImageSrc?: string;
+  afterImageSrc?: string;
+}
+
+export const SITE_DATA: {
+  business: {
+    name: string;
+    address: string;
+    mapLink: string;
+    timing: string;
+    phone: string;
+    phoneDisplay: string;
+    whatsapp: string;
+    telHref: string;
+    whatsappHref: string;
+    instagram: string;
+    instagramUrl: string;
+    rating: number;
+    reviewsCount: number;
+    experience: string;
+  };
+  highlights: readonly { label: string; value: string }[];
+  services: readonly SalonService[];
+  lookPicker: readonly LookPickerOption[];
+  gallery: readonly GalleryTile[];
+  beforeAfter: BeforeAfterComparison;
+} = {
   business: {
     name: SALON_CONFIG.businessName,
     address: SALON_CONFIG.address,
@@ -142,4 +181,60 @@ export const SITE_DATA = {
       ),
     },
   ] satisfies LookPickerOption[],
-} as const;
+  gallery: [
+    {
+      id: "gallery-balayage",
+      label: "Balayage Finish",
+      category: "Balayage",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Balayage Finish in your gallery and would like to book."
+      ),
+    },
+    {
+      id: "gallery-blowout",
+      label: "Brazilian Blowout",
+      category: "Smoothing",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Brazilian Blowout in your gallery and would like to book."
+      ),
+    },
+    {
+      id: "gallery-colour",
+      label: "Custom Hair Colour",
+      category: "Hair Colour",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Custom Hair Colour in your gallery and would like to book."
+      ),
+    },
+    {
+      id: "gallery-haircut",
+      label: "Precision Haircut",
+      category: "Haircut",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Precision Haircut in your gallery and would like to book."
+      ),
+    },
+    {
+      id: "gallery-styling",
+      label: "Soft Waves & Styling",
+      category: "Styling",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Soft Waves & Styling in your gallery and would like to book."
+      ),
+    },
+    {
+      id: "gallery-transformation",
+      label: "Salon Transformation",
+      category: "Houston Salon",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I saw Salon Transformation in your gallery and would like to book."
+      ),
+    },
+  ] satisfies GalleryTile[],
+  beforeAfter: {
+    beforeLabel: "Before",
+    afterLabel: "After",
+    beforeCaption: "Before — Photo coming soon",
+    afterCaption: "After — Photo coming soon",
+  },
+};
