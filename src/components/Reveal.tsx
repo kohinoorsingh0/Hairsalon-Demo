@@ -2,19 +2,21 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-interface RevealSectionProps {
+interface RevealProps {
   children: ReactNode;
   className?: string;
   id?: string;
   as?: "section" | "div" | "article" | "footer" | "header";
+  delayMs?: number;
 }
 
-export function RevealSection({
+export function Reveal({
   children,
   className = "",
   id,
   as: Tag = "section",
-}: RevealSectionProps) {
+  delayMs = 0,
+}: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -56,6 +58,7 @@ export function RevealSection({
       ref={ref as React.RefObject<never>}
       id={id}
       data-revealed={revealed ? "true" : "false"}
+      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={`reveal-section ${className}`.trim()}
     >
       {children}

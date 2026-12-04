@@ -19,8 +19,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: `${SALON_CONFIG.name} | ${SALON_CONFIG.locationLabel}`,
-  description: `${SALON_CONFIG.name} in ${SALON_CONFIG.locationLabel}. Call or WhatsApp ${SALON_CONFIG.phoneDisplay}.`,
+  title: `${SALON_CONFIG.businessName} | ${SALON_CONFIG.locationLabel}`,
+  description: `${SALON_CONFIG.businessName} at ${SALON_CONFIG.address}. ${SALON_CONFIG.timing}. Call or WhatsApp ${SALON_CONFIG.phoneDisplay}.`,
 };
 
 export const viewport: Viewport = {

@@ -25,6 +25,36 @@
     0 8px 24px -6px rgba(198, 156, 77, 0.28);
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 html,
 body {
   max-width: 100%;
@@ -49,6 +79,19 @@ html[data-js="1"] .reveal-section:not([data-revealed="true"]) {
 html[data-js="1"] .reveal-section[data-revealed="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+.animate-fade-up {
+  animation: fadeUp 500ms ease-out both;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 /* Interactive buttons: >=44px tap target, hover lift -2px, press scale 0.97, 200ms */
@@ -95,7 +138,11 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-section {
+  .reveal-section,
+  .animate-fade-up,
+  .animate-shimmer,
+  .animate-float {
+    animation: none !important;
     transition: none !important;
   }
 
