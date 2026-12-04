@@ -32,16 +32,18 @@ export function Hero() {
 
           <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-6xl">
             {HEADLINE_WORDS.map((word, index) => (
-              <span
-                key={`${word.text}-${index}`}
-                style={{ animationDelay: `${index * 75}ms` }}
-                className={`animate-fade-up mr-[0.26em] inline-block ${
-                  word.highlight
-                    ? "text-gold-deep underline decoration-gold/60 decoration-2 underline-offset-8"
-                    : "text-ink"
-                }`}
-              >
-                {word.text}
+              <span key={`${word.text}-${index}`}>
+                <span
+                  style={{ animationDelay: `${index * 75}ms` }}
+                  className={`animate-fade-up inline-block ${
+                    word.highlight
+                      ? "text-gold-deep underline decoration-gold/60 decoration-2 underline-offset-8"
+                      : "text-ink"
+                  }`}
+                >
+                  {word.text}
+                </span>
+                {index < HEADLINE_WORDS.length - 1 ? " " : ""}
               </span>
             ))}
           </h1>
