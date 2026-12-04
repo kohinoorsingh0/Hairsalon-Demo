@@ -12,6 +12,8 @@ export const SALON_CONFIG = {
   address: "1716 Washington Ave Unit A, Houston, TX 77007",
   mapLink:
     "https://www.google.com/maps/search/?api=1&query=1716+Washington+Ave+Unit+A%2C+Houston%2C+TX+77007",
+  googleReviewsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Lucy%27s+Hair+Salon+1716+Washington+Ave+Unit+A%2C+Houston%2C+TX+77007",
   timing: "By Appointment Only",
   instagram: "@lucylougg2",
   instagramUrl: "https://www.instagram.com/lucylougg2/",

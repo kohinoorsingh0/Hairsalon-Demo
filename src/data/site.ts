@@ -41,6 +41,13 @@ export interface BeforeAfterComparison {
   afterImageSrc?: string;
 }
 
+export interface InstagramPreviewTile {
+  id: string;
+  label: string;
+  href: string;
+  imageSrc?: string;
+}
+
 export const SITE_DATA: {
   business: {
     name: string;
@@ -63,6 +70,7 @@ export const SITE_DATA: {
   lookPicker: readonly LookPickerOption[];
   gallery: readonly GalleryTile[];
   beforeAfter: BeforeAfterComparison;
+  instagramPreview: readonly InstagramPreviewTile[];
 } = {
   business: {
     name: SALON_CONFIG.businessName,
@@ -237,4 +245,21 @@ export const SITE_DATA: {
     beforeCaption: "Before — Photo coming soon",
     afterCaption: "After — Photo coming soon",
   },
+  instagramPreview: [
+    {
+      id: "ig-1",
+      label: `Balayage & Colour · ${SALON_CONFIG.instagram}`,
+      href: SALON_CONFIG.instagramUrl,
+    },
+    {
+      id: "ig-2",
+      label: `Brazilian Blowouts · ${SALON_CONFIG.instagram}`,
+      href: SALON_CONFIG.instagramUrl,
+    },
+    {
+      id: "ig-3",
+      label: `Cuts & Styling · ${SALON_CONFIG.instagram}`,
+      href: SALON_CONFIG.instagramUrl,
+    },
+  ],
 };
