@@ -66,6 +66,21 @@
   }
 }
 
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 html,
 body {
   max-width: 100%;
@@ -107,6 +122,10 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
 
 .animate-whatsapp-pulse {
   animation: whatsappPulse 3s ease-out infinite;
+}
+
+.animate-check-pop {
+  animation: checkPop 450ms ease-out both;
 }
 
 /* Interactive buttons: >=44px tap target, hover lift -2px, press scale 0.97, 200ms */
@@ -157,7 +176,8 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
   .animate-fade-up,
   .animate-shimmer,
   .animate-float,
-  .animate-whatsapp-pulse {
+  .animate-whatsapp-pulse,
+  .animate-check-pop {
     animation: none !important;
     transition: none !important;
   }
