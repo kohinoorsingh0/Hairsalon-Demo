@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf7f2;
+  --color-ivory-soft: #f3ede2;
+  --color-surface: #fffdf9;
+  --color-ink: #1f1b16;
+  --color-muted: #5c5346;
+  --color-gold: #c69c4d;
+  --color-gold-deep: #9c7429;
+  --color-gold-light: #e6d3a7;
+  --color-gold-pale: #f6eedb;
+
+  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 16px;
+}
+
+:root {
+  --shadow-soft: 0 10px 30px -10px rgba(31, 27, 22, 0.08),
+    0 4px 12px -4px rgba(156, 116, 41, 0.08);
+  --shadow-gold-glow: 0 14px 34px -10px rgba(31, 27, 22, 0.12),
+    0 0 0 1px rgba(198, 156, 77, 0.55),
+    0 8px 24px -6px rgba(198, 156, 77, 0.28);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll reveal: visible by default when JS is disabled */
+.reveal-section {
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+
+html[data-js="1"] .reveal-section:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+html[data-js="1"] .reveal-section[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interactive buttons: >=44px tap target, hover lift -2px, press scale 0.97, 200ms */
+.btn-interactive {
+  min-height: 44px;
+  min-width: 44px;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out,
+    background-color 200ms ease-out, border-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-interactive:active {
+  transform: scale(0.97);
+}
+
+/* Interactive cards: 16px radius, soft shadow, desktop-only hover lift -4px + gold border glow */
+.card-interactive {
+  border-radius: 16px;
+  border: 1px solid rgba(198, 156, 77, 0.28);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: rgba(198, 156, 77, 0.78);
+    box-shadow: var(--shadow-gold-glow);
+  }
+}
+
+/* Accessible gold focus ring (never purple/violet) */
+:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    transition: none !important;
+  }
+
+  html[data-js="1"] .reveal-section:not([data-revealed="true"]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-interactive,
+  .card-interactive {
+    transition: none !important;
+    transform: none !important;
+  }
+}
