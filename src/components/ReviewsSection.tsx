@@ -82,6 +82,7 @@ export function ReviewsSection() {
               </span>
               <div>
                 <div
+                  role="img"
                   aria-label={`${SALON_CONFIG.rating.toFixed(1)} out of 5 stars`}
                   className="flex items-center gap-1 text-gold-deep"
                 >

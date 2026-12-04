@@ -54,6 +54,7 @@ export function HeroTrust() {
 
   return (
     <div
+      role="region"
       aria-label="Salon trust highlights"
       className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3"
     >

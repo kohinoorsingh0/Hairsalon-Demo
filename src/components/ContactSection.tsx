@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SALON_CONFIG, getWhatsAppUrl } from "@/config";
 import { SITE_DATA } from "@/data/site";
 import {
@@ -38,6 +38,32 @@ export function ContactSection() {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [mapVisible, setMapVisible] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = mapContainerRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setMapVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setMapVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "150px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const mapEmbedUrl =
     "https://maps.google.com/maps?q=1716%20Washington%20Ave%20Unit%20A%2C%20Houston%2C%20TX%2077007&t=&z=15&ie=UTF8&iwloc=&output=embed";
@@ -361,14 +387,37 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-gold/35 bg-surface shadow-[var(--shadow-soft)]">
-              <iframe
-                title={`Map of ${SALON_CONFIG.businessName} at ${SALON_CONFIG.address}`}
-                src={mapEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-72 w-full border-0 sm:h-80"
-              />
+            <div
+              ref={mapContainerRef}
+              className="overflow-hidden rounded-2xl border border-gold/35 bg-surface shadow-[var(--shadow-soft)]"
+            >
+              {mapVisible ? (
+                <iframe
+                  title={`Map of ${SALON_CONFIG.businessName} at ${SALON_CONFIG.address}`}
+                  src={mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-72 w-full border-0 sm:h-80"
+                />
+              ) : (
+                <div className="flex h-72 flex-col items-center justify-center bg-gradient-to-br from-surface via-ivory to-ivory-soft p-6 text-center sm:h-80">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/45 bg-gold-pale text-gold-deep">
+                    <MapPinIcon className="h-6 w-6" />
+                  </span>
+                  <p className="mt-3 font-serif text-2xl font-semibold text-ink">
+                    {SALON_CONFIG.businessName}
+                  </p>
+                  <p className="mt-1 text-base text-muted">{SALON_CONFIG.address}</p>
+                  <a
+                    href={SALON_CONFIG.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-interactive mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold/60 bg-surface px-5 py-2 text-base font-semibold text-ink hover:bg-gold-pale/60"
+                  >
+                    Open in Google Maps
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
