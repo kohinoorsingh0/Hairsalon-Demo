@@ -1,11 +1,27 @@
 import { SALON_CONFIG, getWhatsAppUrl } from "@/config";
 
+export type ServiceIconName =
+  | "sparkles"
+  | "wind"
+  | "scissors"
+  | "droplet"
+  | "brush";
+
 export interface SalonService {
   id: string;
   name: string;
-  price: string;
+  tagline: string;
+  icon: ServiceIconName;
   whatsappHref: string;
-  image?: string;
+}
+
+export interface LookPickerOption {
+  id: "balayage" | "blowout" | "colour" | "cut";
+  chipLabel: string;
+  title: string;
+  description: string;
+  photoLabel: string;
+  whatsappHref: string;
 }
 
 export const SITE_DATA = {
@@ -26,50 +42,104 @@ export const SITE_DATA = {
     experience: SALON_CONFIG.experience,
   },
   highlights: [
-    { label: "Rating", value: `${SALON_CONFIG.rating.toFixed(1)} (${SALON_CONFIG.reviewsCount} reviews)` },
+    {
+      label: "Rating",
+      value: `${SALON_CONFIG.rating.toFixed(1)} (${SALON_CONFIG.reviewsCount} reviews)`,
+    },
     { label: "Experience", value: SALON_CONFIG.experience },
     { label: "Schedule", value: SALON_CONFIG.timing },
   ],
   services: [
     {
-      id: "haircuts-styling",
-      name: "Haircuts & Styling",
-      price: SALON_CONFIG.defaultPriceLabel,
+      id: "balayage",
+      name: "Balayage",
+      tagline: "Hand-painted dimension blended for soft, natural grow-out.",
+      icon: "sparkles",
       whatsappHref: getWhatsAppUrl(
-        `Hi ${SALON_CONFIG.businessName}, I would like to ask about Haircuts & Styling.`
+        "Hi Lucy, I would like to get the price for Balayage."
       ),
     },
     {
-      id: "color-highlights",
-      name: "Hair Color & Highlights",
-      price: SALON_CONFIG.defaultPriceLabel,
+      id: "brazilian-blowout",
+      name: "Brazilian Blowout",
+      tagline: "Smooth, frizz-controlled shine tailored to your hair texture.",
+      icon: "wind",
       whatsappHref: getWhatsAppUrl(
-        `Hi ${SALON_CONFIG.businessName}, I would like to ask about Hair Color & Highlights.`
+        "Hi Lucy, I would like to get the price for Brazilian Blowout."
       ),
     },
     {
-      id: "blowouts-silk-press",
-      name: "Blowouts & Silk Press",
-      price: SALON_CONFIG.defaultPriceLabel,
+      id: "haircut",
+      name: "Haircut",
+      tagline: "Precision shaping designed around your natural movement.",
+      icon: "scissors",
       whatsappHref: getWhatsAppUrl(
-        `Hi ${SALON_CONFIG.businessName}, I would like to ask about Blowouts & Silk Press.`
+        "Hi Lucy, I would like to get the price for Haircut."
       ),
     },
     {
-      id: "hair-treatments",
-      name: "Deep Conditioning & Treatments",
-      price: SALON_CONFIG.defaultPriceLabel,
+      id: "hair-colour",
+      name: "Hair Colour",
+      tagline: "Rich, custom-blended colour formulated for lasting tone.",
+      icon: "droplet",
       whatsappHref: getWhatsAppUrl(
-        `Hi ${SALON_CONFIG.businessName}, I would like to ask about Deep Conditioning & Treatments.`
+        "Hi Lucy, I would like to get the price for Hair Colour."
       ),
     },
     {
-      id: "special-occasion",
-      name: "Special Occasion Styling",
-      price: SALON_CONFIG.defaultPriceLabel,
+      id: "styling",
+      name: "Styling",
+      tagline: "Polished blowouts and finishing for everyday or special events.",
+      icon: "brush",
       whatsappHref: getWhatsAppUrl(
-        `Hi ${SALON_CONFIG.businessName}, I would like to ask about Special Occasion Styling.`
+        "Hi Lucy, I would like to get the price for Styling."
       ),
     },
   ] satisfies SalonService[],
+  lookPicker: [
+    {
+      id: "balayage",
+      chipLabel: "Balayage",
+      title: "Balayage",
+      description:
+        "Sun-lit, hand-painted ribbons placed to brighten and frame your face with a seamless grow-out.",
+      photoLabel: "Balayage Look",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I would like to book Balayage and ask about pricing."
+      ),
+    },
+    {
+      id: "blowout",
+      chipLabel: "Blowout",
+      title: "Brazilian Blowout",
+      description:
+        "Sleek, humidity-resistant smoothness and radiant gloss crafted for Houston weather.",
+      photoLabel: "Brazilian Blowout Look",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I would like to book a Brazilian Blowout and ask about pricing."
+      ),
+    },
+    {
+      id: "colour",
+      chipLabel: "Colour",
+      title: "Hair Colour",
+      description:
+        "Custom full colour, root touch-ups, or dimensional tones mixed specifically for your hair.",
+      photoLabel: "Hair Colour Look",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I would like to book Hair Colour and ask about pricing."
+      ),
+    },
+    {
+      id: "cut",
+      chipLabel: "Cut",
+      title: "Haircut",
+      description:
+        "Balanced layers, clean lines, and a custom cut tailored to how you wear your hair daily.",
+      photoLabel: "Haircut Look",
+      whatsappHref: getWhatsAppUrl(
+        "Hi Lucy, I would like to book a Haircut and ask about pricing."
+      ),
+    },
+  ] satisfies LookPickerOption[],
 } as const;

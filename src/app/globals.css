@@ -146,7 +146,7 @@ html[data-js="1"] .reveal-section[data-revealed="true"] {
   }
 }
 
-/* Accessible gold focus ring (never purple/violet) */
+/* Accessible gold focus ring */
 :focus-visible {
   outline: 2px solid var(--color-gold-deep);
   outline-offset: 2px;
